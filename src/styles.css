@@ -118,9 +118,40 @@ h2 { font-weight: 750; font-size: clamp(1.55rem, 2.6vw, 2.2rem); line-height: 1.
   background: var(--black);
   padding: clamp(1.25rem, 2.7vw, 2.5rem);
 }
-.feature-image {
+.feature-film {
+  --film-gutter: clamp(4px, .7vw, 9px);
+  --film-edge: clamp(1.1rem, 2.7vw, 2rem);
   grid-area: art;
   justify-self: center;
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: var(--film-gutter);
+  border-inline: 1px solid #43281b;
+  background: #291109;
+}
+.feature-film::before, .film-rebate {
+  flex: none;
+  margin-inline: calc(-1 * var(--film-gutter));
+  background: #291109 url("../art/frames/film-edge.webp") center / 100% 100% no-repeat;
+}
+.feature-film::before { content: ""; height: var(--film-edge); }
+.film-rebate {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: .4em;
+  height: calc(var(--film-edge) + .55rem);
+  padding: 0 3% .18rem;
+  color: #e2a058;
+  font: 600 .625rem/1 var(--mono);
+  letter-spacing: .13em;
+}
+.film-rebate::before { content: ""; align-self: flex-end; margin-bottom: .18em; border-block: .26em solid transparent; border-left: .55em solid currentColor; }
+.feature-image {
+  align-self: center;
   width: auto;
   height: auto;
   max-width: 100%;
