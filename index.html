@@ -155,7 +155,7 @@
             <article class="feature">
               <div class="feature-copy">
                 <h3><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg>Навыки агентов</h3>
-                <p>Skills дополняют промпт. Роль и настройки агента определяют, какие навыки ему доступны.</p>
+                <p>Плагин объявляет навыки. В сессии агент видит до восьми кратких описаний по роли или списку агентов. Полный текст видимого навыка запрашивается отдельно.</p>
               </div>
               <div class="feature-film">
                 <img class="feature-image" src="./art/features/agent-skills.webp?v=clockwork"
@@ -168,7 +168,7 @@
             <article class="feature">
               <div class="feature-copy">
                 <h3><svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg>Файлы в чате</h3>
-                <p>Потоковая загрузка до 512 МиБ. Хранилище учитывает квоты, срок жизни и повторяющиеся вложения.</p>
+                <p>API принимает до 512 МиБ на файл и потоково сохраняет его в CAS. По умолчанию квота составляет 1 ГиБ на сессию и 8 ГиБ на проект. Вложение доступно семь дней, а журнал хранит его происхождение.</p>
               </div>
               <div class="feature-film">
                 <img class="feature-image" src="./art/features/chat-files.webp"
@@ -181,7 +181,7 @@
             <article class="feature">
               <div class="feature-copy">
                 <h3><svg class="icon" aria-hidden="true"><use href="#icon-board"></use></svg>Доска задач</h3>
-                <p>Колонки показывают текущее состояние и готовность задач. Доска доступна для чтения.</p>
+                <p>Доска выбранного плана доступна только для чтения. Состояние задачи определяет колонку, а готовность, причина блокировки и ожидание приёмки видны на карточке.</p>
               </div>
               <div class="feature-film">
                 <img class="feature-image" src="./art/features/task-board.webp"
@@ -194,7 +194,7 @@
             <article class="feature">
               <div class="feature-copy">
                 <h3><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg>Шаблоны задач</h3>
-                <p>Для повторяющихся задач есть встроенные шаблоны. Свои шаблоны сохраняются в проекте.</p>
+                <p>В библиотеке проекта есть семь встроенных форм. Можно сохранить свою задачу как шаблон и открыть по нему новую форму в выбранном плане. Состояние предыдущей задачи остаётся в её карточке.</p>
               </div>
               <div class="feature-film">
                 <img class="feature-image" src="./art/features/task-templates.webp"
@@ -207,7 +207,7 @@
             <article class="feature">
               <div class="feature-copy">
                 <h3><svg class="icon" aria-hidden="true"><use href="#icon-flag"></use></svg>Деморежим</h3>
-                <p>В учебной песочнице оператор проходит сценарий до флага.</p>
+                <p>В деморежиме Host открывает локальную песочницу и готовит showcase-проект. Для зачёта флага квест проверяет и значение, и подтверждающий материал реального запуска.</p>
               </div>
               <div class="feature-film">
                 <img class="feature-image" src="./art/features/demo-mode.webp?v=claw"
@@ -269,7 +269,7 @@
         <div class="chapter-content">
           <details class="guide" open>
             <summary><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span><strong>Установка</strong><small>Архив и проверка целостности</small></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
-            <div class="guide-text"><p>Для версии <code>1.0.0-rc.5</code> предусмотрены архив и контрольная сумма SHA-256. Команды установки появятся вместе с дистрибутивом.</p><a class="button" href="#releases"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>Открыть релизы</a></div>
+            <div class="guide-text"><p>Для версии <code>1.0.0-rc.5</code> используется архив Linux amd64. Сверьте SHA-256 перед распаковкой. Для запуска Host и Runner нужна отдельная база PostgreSQL.</p><a class="button" href="#releases"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>Открыть релизы</a></div>
           </details>
           <details class="guide">
             <summary><svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg><span><strong>Руководство оператора</strong><small>Проект, задачи и сессии</small></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
@@ -277,7 +277,7 @@
           </details>
           <details class="guide">
             <summary><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg><span><strong>Туториалы</strong><small>Учебная песочница</small></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
-            <div class="guide-text"><p>Деморежим проводит оператора через учебный сценарий до флага. Пошаговые уроки ожидают публикации.</p></div>
+            <div class="guide-text"><p>В showcase-проекте панель квеста отмечает цели по записям проекта. Повторное прохождение создаёт новый проект и сохраняет материалы предыдущего.</p></div>
           </details>
         </div>
       </div>
@@ -323,7 +323,7 @@
         <div class="chapter-heading">
           <p class="eyebrow">Сообщество</p>
           <h1>GitHub</h1>
-          <p class="lead">Репозиторий и обсуждения LYKORYA. До ребрендинга проект назывался Security Harness.</p>
+          <p class="lead">Исходный код, сообщения об ошибках и обсуждения LYKORYA.</p>
         </div>
         <figure class="chapter-shot"><img src="./art/gallery/15.webp" srcset="./art/gallery/preview/15.webp 720w, ./art/gallery/15.webp 1536w" sizes="(max-width: 640px) 82vw, (max-width: 1400px) 42vw, 530px" width="1536" height="1024" alt="Маскот сидит в красном бархатном кресле маленького кинотеатра. За ней виден луч проектора." loading="lazy" decoding="async"></figure>
         <div class="chapter-content">
