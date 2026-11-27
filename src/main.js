@@ -2,7 +2,31 @@ const tabs = [...document.querySelectorAll('#tabs a')]
 const panels = new Map(tabs.map(tab => [tab.hash.slice(1), document.querySelector(tab.hash)]))
 const menuButton = document.querySelector('.nav-toggle')
 const navigation = document.querySelector('.header-inner nav')
-const compact = matchMedia('(max-width: 780px)')
+const compact = matchMedia('(max-width: 960px)')
+const homeTitle = document.title
+const languageLinks = [...document.querySelectorAll('.language-switch a[hreflang]')]
+
+function updateLanguageLinks() {
+  for (const link of languageLinks) link.hash = location.hash
+}
+
+// Explicit language URLs always win. Only the default entry restores a preference.
+updateLanguageLinks()
+try {
+  const preferenceKey = 'lykorya.language'
+  if (document.documentElement.hasAttribute('data-language-entry')) {
+    const saved = localStorage.getItem(preferenceKey)
+    const destination = languageLinks.find(link => link.hreflang === saved)
+    const returning = performance.getEntriesByType?.('navigation')[0]?.type === 'back_forward'
+    if (destination && saved !== document.documentElement.lang && !returning) {
+      location.replace(destination.href)
+    }
+  } else {
+    localStorage.setItem(preferenceKey, document.documentElement.lang)
+  }
+} catch {
+  // Language links also work when browser storage is unavailable.
+}
 
 function setMenu(open) {
   navigation.classList.toggle('is-open', open)
@@ -19,13 +43,14 @@ function activate(id, focusPanel = false) {
   }
   setMenu(false)
   document.title = id === 'home'
-    ? 'LYKORYA — локальный security-воркспейс'
+    ? homeTitle
     : panel.querySelector('h1').textContent + ' — LYKORYA'
   if (focusPanel) panel.focus({ preventScroll: true })
   window.scrollTo(0, 0)
 }
 
 function fromLocation() {
+  updateLanguageLinks()
   const id = location.hash.slice(1)
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
   activate(panels.has(id) ? id : 'home')
@@ -38,7 +63,7 @@ function fromLocation() {
 
 document.documentElement.classList.add('has-tabs')
 document.querySelector('#tabs').setAttribute('role', 'tablist')
-document.querySelector('#tabs').setAttribute('aria-label', 'Разделы LYKORYA')
+document.querySelector('#tabs').setAttribute('aria-label', navigation.getAttribute('aria-label'))
 for (const tab of tabs) {
   const id = tab.hash.slice(1)
   tab.setAttribute('role', 'tab')

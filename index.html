@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-language-entry>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <meta name="description" content="LYKORYA — локальный воркспейс на Go для многоагентного security-тестирования. Возможности, документация и релизы.">
   <title>LYKORYA — локальный security-воркспейс</title>
+  <link rel="alternate" hreflang="ru" href="./ru.html">
+  <link rel="alternate" hreflang="en" href="./en.html">
+  <link rel="alternate" hreflang="zh-CN" href="./zh-cn.html">
+  <link rel="alternate" hreflang="x-default" href="./index.html">
   <link rel="icon" type="image/png" href="./art/favicon.png">
   <link rel="preload" href="./src/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./src/styles.css">
@@ -39,7 +43,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#home" aria-label="LYKORYA — главная"><img src="./art/lycoris.webp" width="48" height="48" alt=""><span>LYKORYA</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="tabs"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg> Меню</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="tabs"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg><span>Меню</span></button>
       <nav aria-label="Разделы сайта">
         <div class="nav-links" id="tabs">
           <a id="tab-home" href="#home">Главная</a>
@@ -50,6 +54,11 @@
           <a id="tab-donations" href="#donations">Донаты</a>
         </div>
       </nav>
+      <div class="language-switch" role="group" aria-label="Язык сайта">
+        <a href="./ru.html" hreflang="ru" lang="ru" aria-label="Русский" aria-current="page" translate="no">RU</a>
+        <a href="./en.html" hreflang="en" lang="en" aria-label="English" translate="no">ENG</a>
+        <a href="./zh-cn.html" hreflang="zh-CN" lang="zh-CN" aria-label="简体中文" translate="no">CN</a>
+      </div>
       <a class="release-tag" href="#releases" aria-label="Релиз 1.0.0-rc.5"><span aria-hidden="true"></span>v1.0.0-rc.5</a>
     </div>
   </header>
@@ -58,9 +67,9 @@
       <div class="hero">
         <div class="wrap hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow" lang="en">Security workspace</p>
+            <p class="eyebrow">Рабочая среда</p>
             <h1>LYKORYA</h1>
-            <p class="pitch">Многоагентная система<br>security-тестирования.</p>
+            <p class="pitch">Многоагентное тестирование безопасности.</p>
             <p class="hero-desc">Локальный воркспейс на Go для одного пентестера. Задачи, сессии и отчёты в одном проекте.</p>
             <div class="actions">
               <a class="button primary" href="#docs"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>Документация</a>
@@ -246,7 +255,7 @@
     <section id="docs" class="page" aria-labelledby="tab-docs" tabindex="-1">
       <div class="wrap chapter">
         <div class="chapter-heading">
-          <p class="eyebrow">RU / EN / 简体中文</p>
+          <p class="eyebrow">RU / ENG / CN</p>
           <h1>Документация</h1>
           <p class="lead">От установки до первого отчёта. Руководства проекта выходят на русском, английском и упрощённом китайском.</p>
         </div>
@@ -286,7 +295,7 @@
     <section id="releases" class="page" aria-labelledby="tab-releases" tabindex="-1">
       <div class="wrap chapter">
         <div class="chapter-heading">
-          <p class="eyebrow">Release candidate</p>
+          <p class="eyebrow">Релиз-кандидат</p>
           <h1>Скачать / Релизы</h1>
           <p class="lead">Текущая версия — 1.0.0-rc.5. Здесь размещаются файлы сборки и контрольные суммы.</p>
         </div>
@@ -318,11 +327,11 @@
           </article>
           <article class="entry">
             <svg class="icon" aria-hidden="true"><use href="#icon-issue"></use></svg>
-            <div><h3>Issues</h3><p>Здесь появится ссылка для сообщений об ошибках и запросов на изменения.</p></div>
+            <div><h3>Задачи на GitHub</h3><p>Здесь появится ссылка для сообщений об ошибках и запросов на изменения.</p></div>
           </article>
           <article class="entry">
             <svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>
-            <div><h3>Discussions</h3><p>Ссылка на обсуждения и вопросы о проекте ожидает публикации.</p></div>
+            <div><h3>Обсуждения</h3><p>Ссылка на обсуждения и вопросы о проекте ожидает публикации.</p></div>
           </article>
           <a class="button" href="https://github.com/uhh-leave-me-alone/lykorya_site"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>Исходный код сайта</a>
         </div>
