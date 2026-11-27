@@ -89,3 +89,18 @@ navigation.addEventListener('keydown', event => {
 
 window.addEventListener('hashchange', fromLocation)
 fromLocation()
+
+const panorama = document.querySelector('#scene-dialog')
+const sceneTrigger = document.querySelector('[data-open-scene]')
+
+sceneTrigger.addEventListener('click', () => {
+  panorama.showModal()
+})
+document.querySelector('#close-scene').addEventListener('click', () => panorama.close())
+panorama.addEventListener('click', event => {
+  if (event.target !== panorama) return
+  const rect = panorama.getBoundingClientRect()
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+    panorama.close()
+  }
+})

@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101012">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="LYKORYA — локальный воркспейс на Go для многоагентного security-тестирования. Возможности, документация и релизы.">
   <title>LYKORYA — локальный security-воркспейс</title>
-  <link rel="icon" type="image/svg+xml" href="./art/mark.svg">
+  <link rel="icon" type="image/png" href="./art/favicon.png">
+  <link rel="preload" href="./src/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./src/styles.css">
   <script defer src="./src/main.js"></script>
 </head>
@@ -14,9 +15,6 @@
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon-library" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <symbol id="icon-book" viewBox="0 0 24 24"><path d="M3 4.5c3-1 6-.5 9 1.5 3-2 6-2.5 9-1.5V19c-3-1-6-.5-9 1.5-3-2-6-2.5-9-1.5zM12 6v14"/></symbol>
   <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-  <symbol id="icon-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-3 18"/></symbol>
-  <symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10M6 7l3 3-3 3m6 0h4"/></symbol>
-  <symbol id="icon-languages" viewBox="0 0 24 24"><path d="M2 6h12M8 3v3m3 1c-1 5-4 8-9 11m2-9c1 3 4 6 7 8m2 4 5-14 5 14m-8-4h6"/></symbol>
   <symbol id="icon-branch" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="17" y="2" width="5" height="5" rx="1"/><rect x="17" y="17" width="5" height="5" rx="1"/><path d="M7 11.5h3c4 0 1-7 5-7h2M7 11.5h3c4 0 1 8 5 8h2"/></symbol>
   <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 2 10 5.5L12 13 2 7.5zM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></symbol>
   <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h7l6 6v3M13 3v6h6M4 19a2 2 0 0 0 2 2h5m5-4 3-3 3 3m-3-3v8"/></symbol>
@@ -33,199 +31,214 @@
   <symbol id="icon-hash" viewBox="0 0 24 24"><path d="m9 2-3 20m12-20-3 20M3 9h18M2 16h18"/></symbol>
   <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M3 3h18v14H9l-6 4Zm5 5h8m-8 4h6"/></symbol>
   <symbol id="icon-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   </svg>
   <a class="skip" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home" aria-label="LYKORYA — главная"><img src="./art/mark.svg" width="35" height="32" alt=""><span>LYKORYA</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="tabs"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg><span>Меню</span></button>
+      <a class="brand" href="#home" aria-label="LYKORYA — главная"><img src="./art/lycoris.webp" width="48" height="48" alt=""><span>LYKORYA</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="tabs"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg> Меню</button>
       <nav aria-label="Разделы сайта">
-        <div id="tabs" class="nav-links">
+        <div class="nav-links" id="tabs">
           <a id="tab-home" href="#home">Главная</a>
           <a id="tab-docs" href="#docs">Документация</a>
           <a id="tab-marketplace" href="#marketplace">Маркетплейс</a>
           <a id="tab-releases" href="#releases">Релизы</a>
-          <a id="tab-github" href="#github"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a>
-          <a id="tab-donations" href="#donations"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>Донаты</a>
+          <a id="tab-github" href="#github">GitHub</a>
+          <a id="tab-donations" href="#donations">Донаты</a>
         </div>
       </nav>
+      <a class="release-tag" href="#releases" aria-label="Релиз 1.0.0-rc.5"><span aria-hidden="true"></span>v1.0.0-rc.5</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section id="home" class="page" aria-labelledby="tab-home" tabindex="-1">
       <div class="hero">
+        <picture class="cover">
+          <source media="(max-width: 640px)" srcset="./art/cover-mobile.webp">
+          <img src="./art/cover.webp" alt="Черноволосая девушка с пирсингом и чокером держит плёночную камеру у ворот Китай-города" fetchpriority="high">
+        </picture>
         <div class="wrap hero-inner">
           <div class="hero-copy">
-            <a class="release-tag" href="#releases"><i aria-hidden="true"></i> РЕЛИЗ <b>1.0.0-rc.5</b></a>
-            <h1 class="wordmark"><img src="./art/wordmark.svg" width="648" height="167" alt="LYKORYA"></h1>
-            <p class="pitch">Многоагентная система<br>security-тестирования</p>
-            <p class="hero-desc">Локальный воркспейс на Go для одного пентестера. Задачи, планы, сессии и отчёты в одном проекте.</p>
-            <div class="actions"><a class="button primary" href="#docs"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>Документация</a><a class="button" href="#releases"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>Скачать / Релизы</a></div>
+            <p class="eyebrow" lang="en">Security workspace</p>
+            <h1>LYKORYA</h1>
+            <p class="pitch">Многоагентная система<br>security-тестирования.</p>
+            <p class="hero-desc">Локальный воркспейс на Go для одного пентестера. Задачи, сессии и отчёты в одном проекте.</p>
+            <div class="actions">
+              <a class="button primary" href="#docs"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>Документация</a>
+              <a class="button" href="#releases"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>К релизам</a>
+            </div>
           </div>
-          <figure class="art-plate">
-          <div class="art-hatch" aria-hidden="true"></div>
-          <div class="art-window"><img src="./art/mascot-01.svg" alt="Альт-девушка в наушниках, SVG-плейсхолдер" width="520" height="410"></div>
-          <figcaption><span class="file-chip"><span aria-hidden="true">▧</span> mascot-01.svg</span><span>ПЛЕЙСХОЛДЕР</span></figcaption>
-        </figure>
+          <button class="scene-trigger" type="button" data-open-scene aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg><span>Китай-город, Москва</span><svg class="icon" aria-hidden="true"><use href="#icon-expand"></use></svg></button>
         </div>
       </div>
-      <div class="spec-strip">
-        <dl class="wrap specs">
-          <div><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg><dt>Язык</dt><dd>Go</dd></div>
-          <div><svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg><dt>Режим</dt><dd>Локальный</dd></div>
-          <div><svg class="icon" aria-hidden="true"><use href="#icon-languages"></use></svg><dt>Документация</dt><dd>RU / EN / 简体中文</dd></div>
-        </dl>
-      </div>
-      <div class="wrap content-section">
-        <h2 class="section-title">Ключевые возможности</h2>
-        <div class="feature-grid">
-          <article class="feature">
-            <div class="feature-art"><svg class="icon" aria-hidden="true"><use href="#icon-branch"></use></svg><img loading="lazy" src="./art/mascot-02.svg" alt="Маскот с ноутбуком, SVG-плейсхолдер" width="144" height="124"></div>
-            <h3>Агентная петля</h3>
-            <p>Агенты работают по шагам. Каждый шаг можно воспроизвести с тем же результатом.</p>
+      <div class="wrap home-body">
+        <section class="features" aria-labelledby="features-title">
+          <div class="section-heading">
+            <h2 id="features-title">Возможности</h2>
+            <span class="heading-rule" aria-hidden="true"></span>
+          </div>
+          <div class="feature-grid">
+            <article class="feature">
+              <div class="feature-image"><img src="./art/records.webp" alt="Маскот выбирает виниловую пластинку в магазине" loading="lazy" decoding="async"></div>
+              <div class="feature-copy"><h3><svg class="icon" aria-hidden="true"><use href="#icon-branch"></use></svg>Агентная петля</h3><p>Многошаговая работа агентов. Выполненные шаги можно воспроизвести без повторного эффекта.</p></div>
+            </article>
+            <article class="feature">
+              <div class="feature-image"><img src="./art/zine.webp" alt="Маскот собирает бумажный зин вместе с подругой" loading="lazy" decoding="async"></div>
+              <div class="feature-copy"><h3><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg>Навыки агентов</h3><p>Skills дополняют промпт. Роль и настройки агента определяют, какие навыки ему доступны.</p></div>
+            </article>
+            <article class="feature">
+              <div class="feature-image"><img src="./art/jacket.webp" alt="Маскот пришивает красный ликорис к джинсовой куртке" loading="lazy" decoding="async"></div>
+              <div class="feature-copy"><h3><svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg>Файлы в чате</h3><p>Потоковая загрузка до 512 МиБ. Хранилище учитывает квоты, срок жизни и повторяющиеся вложения.</p></div>
+            </article>
+          </div>
+          <details class="feature-directory">
+            <summary><span class="when-closed">Ещё 5 возможностей</span><span class="when-open">Свернуть список</span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+            <div class="feature-list">
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-board"></use></svg>
+            <div><h3>Доска задач</h3><p>Колонки показывают текущее состояние и готовность задач. Доска доступна для чтения.</p></div>
           </article>
-          <article class="feature">
-            <div class="feature-art"><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg><img loading="lazy" src="./art/mascot-04.svg" alt="Маскот с записями, SVG-плейсхолдер" width="144" height="124"></div>
-            <h3>Skills</h3>
-            <p>Навыки дополняют промпт. Роль и настройки агента определяют, какие навыки ему доступны.</p>
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg>
+            <div><h3>Шаблоны задач</h3><p>Для повторяющихся задач есть встроенные шаблоны. Свои шаблоны сохраняются в проекте.</p></div>
           </article>
-          <article class="feature">
-            <div class="feature-art"><svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg><img loading="lazy" src="./art/mascot-03.svg" alt="Маскот машет рукой, SVG-плейсхолдер" width="144" height="124"></div>
-            <h3>Chat uploads</h3>
-            <p>Файлы до 512 МиБ поступают в хранилище потоком. Одинаковые вложения занимают место один раз.</p>
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-flag"></use></svg>
+            <div><h3>Деморежим</h3><p>В учебной песочнице оператор проходит сценарий до флага.</p></div>
           </article>
-          <article class="feature">
-            <div class="feature-art"><svg class="icon" aria-hidden="true"><use href="#icon-board"></use></svg><img loading="lazy" src="./art/mascot-05.svg" alt="Маскот со стилусом, SVG-плейсхолдер" width="144" height="124"></div>
-            <h3>Доска задач</h3>
-            <p>Колонки отражают состояние и готовность задач. Доска доступна для чтения.</p>
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-plug"></use></svg>
+            <div><h3>MCP</h3><p>Внешние инструменты подключаются через Model Context Protocol.</p></div>
           </article>
-          <article class="feature">
-            <div class="feature-art"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg><img loading="lazy" src="./art/mascot-04.svg" alt="Маскот с записями, SVG-плейсхолдер" width="144" height="124"></div>
-            <h3>Шаблоны задач</h3>
-            <p>Повторяющиеся задачи можно описать своим шаблоном или взять встроенный.</p>
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg>
+            <div><h3>Реестр плагинов</h3><p>В LYKORYA предусмотрены локальный и подписанный реестры плагинов.</p></div>
           </article>
-          <article class="feature">
-            <div class="feature-art"><svg class="icon" aria-hidden="true"><use href="#icon-flag"></use></svg><img loading="lazy" src="./art/mascot-02.svg" alt="Маскот с ноутбуком, SVG-плейсхолдер" width="144" height="124"></div>
-            <h3>Деморежим</h3>
-            <p>В песочнице оператор проходит сценарий до флага. Ход работы остаётся в проекте.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-art"><svg class="icon" aria-hidden="true"><use href="#icon-plug"></use></svg><img loading="lazy" src="./art/mascot-05.svg" alt="Маскот со стилусом, SVG-плейсхолдер" width="144" height="124"></div>
-            <h3>MCP</h3>
-            <p>Внешние инструменты подключаются через Model Context Protocol.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-art"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg><img loading="lazy" src="./art/mascot-03.svg" alt="Маскот машет рукой, SVG-плейсхолдер" width="144" height="124"></div>
-            <h3>Реестр плагинов</h3>
-            <p>Для плагинов предусмотрены локальный и подписанный реестры.</p>
-          </article>
-        </div>
-        <section class="roadmap note">
-          <div><h2 class="section-title">Что дальше</h2><p>В планах — публичный маркетплейс с ротацией ключей, MCP для GitHub и новые топологии агентов. Ещё одно направление — управление внешними кодинг-агентами через их CLI.</p></div>
-          <img loading="lazy" src="./art/mascot-05.svg" alt="Маскот набрасывает план, SVG-плейсхолдер" width="144" height="124">
+            </div>
+          </details>
+        </section>
+        <section class="roadmap" aria-labelledby="roadmap-title">
+          <figure class="street-shot">
+            <img src="./art/kitai-gorod.webp" alt="Альт-девушки и парни у ворот Китай-города, справа стоят люди в тактической форме" loading="lazy" decoding="async">
+            <figcaption><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> У ворот Китай-города</figcaption>
+          </figure>
+          <div class="roadmap-text">
+            <h2 id="roadmap-title">Что дальше</h2>
+            <p>В планах — публичный каталог плагинов с ротацией ключей, MCP для GitHub и управление внешними кодинг-агентами через CLI.</p>
+            <a class="button" href="#marketplace"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg>Маркетплейс</a>
+          </div>
         </section>
       </div>
     </section>
     <section id="docs" class="page" aria-labelledby="tab-docs" tabindex="-1">
-      <div class="chapter-hero">
-        <div class="wrap chapter-inner">
-          <div><p class="chapter-brand">LYKORYA <span>/</span> RU / EN / 简体中文</p><h1>Документация</h1><p class="lead">Установка, работа оператора и учебные сценарии. Документация проекта доступна на русском, английском и упрощённом китайском.</p></div>
-          <figure class="small-plate"><img src="./art/mascot-04.svg" alt="Маскот читает руководство, SVG-плейсхолдер" width="144" height="124"><figcaption>mascot-04.svg</figcaption></figure>
+      <div class="wrap chapter">
+        <div class="chapter-heading">
+          <p class="eyebrow">RU / EN / 简体中文</p>
+          <h1>Документация</h1>
+          <p class="lead">От установки до первого отчёта. Руководства проекта выходят на русском, английском и упрощённом китайском.</p>
         </div>
-      </div>
-      <div class="wrap chapter-body">
-        <h2 class="section-title">Разделы руководства</h2>
-        <div class="guides">
+        <figure class="chapter-shot"><img src="./art/zine.webp" alt="Маскот собирает бумажный зин вместе с подругой" loading="lazy" decoding="async"></figure>
+        <div class="chapter-content">
           <details class="guide" open>
-            <summary><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span><strong>Установка</strong><small>Версия, архив и проверка целостности</small></span><img loading="lazy" src="./art/mascot-02.svg" alt="Маскот с ноутбуком, SVG-плейсхолдер" width="144" height="124"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
-            <div class="guide-text"><p>Для версии <code>1.0.0-rc.5</code> предусмотрены архив и контрольная сумма SHA-256. Их статус можно посмотреть в разделе релизов. Команды установки появятся после публикации инструкции.</p><a class="button" href="#releases"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>Открыть релизы</a></div>
+            <summary><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span><strong>Установка</strong><small>Архив и проверка целостности</small></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+            <div class="guide-text"><p>Для версии <code>1.0.0-rc.5</code> предусмотрены архив и контрольная сумма SHA-256. Команды установки появятся вместе с дистрибутивом.</p><a class="button" href="#releases"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>Открыть релизы</a></div>
           </details>
           <details class="guide">
-            <summary><svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg><span><strong>Руководство оператора</strong><small>Проект, задачи и сессии</small></span><img loading="lazy" src="./art/mascot-04.svg" alt="Маскот читает записи, SVG-плейсхолдер" width="144" height="124"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
-            <div class="guide-text"><p>Проект объединяет задачи, планы, сессии, записи, события и отчёты. Доска показывает текущее состояние задач. Для повторяющихся задач предусмотрены встроенные и пользовательские шаблоны.</p></div>
+            <summary><svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg><span><strong>Руководство оператора</strong><small>Проект, задачи и сессии</small></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+            <div class="guide-text"><p>Проект объединяет планы, задачи, сессии, события и отчёты. Доска показывает состояние задач, а шаблоны помогают описывать повторяющиеся работы.</p></div>
           </details>
           <details class="guide">
-            <summary><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg><span><strong>Туториалы</strong><small>Деморежим и первая запись</small></span><img loading="lazy" src="./art/mascot-05.svg" alt="Маскот со стилусом, SVG-плейсхолдер" width="144" height="124"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
-            <div class="guide-text"><p>В деморежиме оператор проходит учебный сценарий в песочнице. В проекте можно сопоставить сессию с задачей и записать наблюдения для отчёта. Пошаговые уроки ожидают публикации.</p></div>
+            <summary><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg><span><strong>Туториалы</strong><small>Учебная песочница</small></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+            <div class="guide-text"><p>Деморежим проводит оператора через учебный сценарий до флага. Пошаговые уроки ожидают публикации.</p></div>
           </details>
         </div>
       </div>
     </section>
     <section id="marketplace" class="page" aria-labelledby="tab-marketplace" tabindex="-1">
-      <div class="chapter-hero">
-        <div class="wrap chapter-inner">
-          <div><p class="chapter-brand">LYKORYA <span>/</span> РАСШИРЕНИЯ</p><h1>Маркетплейс</h1><p class="lead">Скоро. Здесь будут плагины и подписочные адаптеры для внешних кодинг-агентов.</p></div>
-          <figure class="small-plate"><img src="./art/mascot-02.svg" alt="Маскот за ноутбуком, SVG-плейсхолдер" width="144" height="124"><figcaption>mascot-02.svg</figcaption></figure>
+      <div class="wrap chapter">
+        <div class="chapter-heading">
+          <p class="eyebrow">Скоро</p>
+          <h1>Маркетплейс</h1>
+          <p class="lead">Здесь будут плагины и подписочные адаптеры для внешних кодинг-агентов.</p>
         </div>
-      </div>
-      <div class="wrap chapter-body">
-        <div class="note"><div><h2>До открытия каталога</h2><p>Сейчас в LYKORYA предусмотрены локальный и подписанный реестры плагинов. Публичный каталог и ротация ключей входят в дорожную карту.</p></div><img loading="lazy" src="./art/mascot-04.svg" alt="Маскот просматривает каталог, SVG-плейсхолдер" width="144" height="124"></div>
+        <figure class="chapter-shot"><img src="./art/records.webp" alt="Маскот выбирает виниловую пластинку в магазине" loading="lazy" decoding="async"></figure>
+        <div class="chapter-content">
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg>
+            <div><h3>До открытия каталога</h3><p>В локальном воркспейсе уже предусмотрены реестры плагинов. Публичный каталог и ротация ключей входят в дорожную карту.</p></div>
+          </article>
+        </div>
       </div>
     </section>
     <section id="releases" class="page" aria-labelledby="tab-releases" tabindex="-1">
-      <div class="chapter-hero">
-        <div class="wrap chapter-inner">
-          <div><p class="chapter-brand">LYKORYA <span>/</span> СБОРКИ</p><h1>Скачать / Релизы</h1><p class="lead">Текущая версия LYKORYA — кандидат в релиз. Для каждой сборки предусмотрены архив и контрольная сумма SHA-256.</p></div>
-          <figure class="small-plate"><img src="./art/mascot-02.svg" alt="Маскот проверяет сборку, SVG-плейсхолдер" width="144" height="124"><figcaption>mascot-02.svg</figcaption></figure>
+      <div class="wrap chapter">
+        <div class="chapter-heading">
+          <p class="eyebrow">Release candidate</p>
+          <h1>Скачать / Релизы</h1>
+          <p class="lead">Текущая версия — 1.0.0-rc.5. Здесь размещаются файлы сборки и контрольные суммы.</p>
         </div>
-      </div>
-      <div class="wrap chapter-body">
-        <h2 class="section-title">Версия 1.0.0-rc.5</h2>
-        <div class="entry-list">
-        <article class="entry">
-          <span class="entry-icon"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span>
-          <div><h3>Архив сборки</h3><p>Ссылка на скачивание появится здесь после публикации архива.</p><span class="availability">Ожидает публикации</span></div>
-          <img loading="lazy" src="./art/mascot-04.svg" alt="Маскот с записями, SVG-плейсхолдер" width="144" height="124">
-        </article>
-        <article class="entry">
-          <span class="entry-icon"><svg class="icon" aria-hidden="true"><use href="#icon-hash"></use></svg></span>
-          <div><h3>SHA-256</h3><p>Здесь появится контрольная сумма архива для проверки скачанного файла.</p><span class="availability">Ожидает публикации</span></div>
-          <img loading="lazy" src="./art/mascot-05.svg" alt="Маскот сверяет запись, SVG-плейсхолдер" width="144" height="124">
-        </article>
+        <figure class="chapter-shot"><img src="./art/jacket.webp" alt="Маскот пришивает красный ликорис к джинсовой куртке" loading="lazy" decoding="async"></figure>
+        <div class="chapter-content">
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+            <div><h3>Архив 1.0.0-rc.5</h3><p>Ссылка на скачивание ожидает публикации.</p></div>
+          </article>
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-hash"></use></svg>
+            <div><h3>SHA-256</h3><p>Контрольная сумма для проверки файла появится вместе с архивом.</p></div>
+          </article>
         </div>
       </div>
     </section>
     <section id="github" class="page" aria-labelledby="tab-github" tabindex="-1">
-      <div class="chapter-hero">
-        <div class="wrap chapter-inner">
-          <div><p class="chapter-brand">LYKORYA <span>/</span> СООБЩЕСТВО</p><h1>GitHub</h1><p class="lead">Код и обсуждения LYKORYA. До ребрендинга проект назывался Security Harness.</p></div>
-          <figure class="small-plate"><img src="./art/mascot-04.svg" alt="Маскот читает записи, SVG-плейсхолдер" width="144" height="124"><figcaption>mascot-04.svg</figcaption></figure>
+      <div class="wrap chapter">
+        <div class="chapter-heading">
+          <p class="eyebrow">Сообщество</p>
+          <h1>GitHub</h1>
+          <p class="lead">Репозиторий и обсуждения LYKORYA. До ребрендинга проект назывался Security Harness.</p>
         </div>
-      </div>
-      <div class="wrap chapter-body">
-        <h2 class="section-title">Проект на GitHub</h2>
-        <div class="entry-list">
-        <article class="entry">
-          <span class="entry-icon"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></span>
-          <div><h3>Репозиторий LYKORYA</h3><p>Здесь будет исходный код продукта.</p><span class="availability">Адрес пока не опубликован</span></div>
-          <img loading="lazy" src="./art/mascot-02.svg" alt="Маскот за ноутбуком, SVG-плейсхолдер" width="144" height="124">
-        </article>
-        <article class="entry">
-          <span class="entry-icon"><svg class="icon" aria-hidden="true"><use href="#icon-issue"></use></svg></span>
-          <div><h3>Issues</h3><p>Раздел для сообщений об ошибках и запросов на изменения.</p><span class="availability">Ссылка ожидает публикации</span></div>
-          <img loading="lazy" src="./art/mascot-05.svg" alt="Маскот делает пометку, SVG-плейсхолдер" width="144" height="124">
-        </article>
-        <article class="entry">
-          <span class="entry-icon"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg></span>
-          <div><h3>Discussions</h3><p>Площадка для вопросов и обсуждения проекта.</p><span class="availability">Ссылка ожидает публикации</span></div>
-          <img loading="lazy" src="./art/mascot-03.svg" alt="Маскот машет рукой, SVG-плейсхолдер" width="144" height="124">
-        </article>
+        <figure class="chapter-shot"><img src="./art/kitai-gorod.webp" alt="Альт-девушки и парни у ворот Китай-города, справа стоят люди в тактической форме" loading="lazy" decoding="async"></figure>
+        <div class="chapter-content">
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+            <div><h3>Репозиторий продукта</h3><p>Адрес исходного кода LYKORYA пока не опубликован.</p></div>
+          </article>
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-issue"></use></svg>
+            <div><h3>Issues</h3><p>Здесь появится ссылка для сообщений об ошибках и запросов на изменения.</p></div>
+          </article>
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>
+            <div><h3>Discussions</h3><p>Ссылка на обсуждения и вопросы о проекте ожидает публикации.</p></div>
+          </article>
+          <a class="button" href="https://github.com/uhh-leave-me-alone/lykorya_site"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>Исходный код сайта</a>
         </div>
-        <div class="source-link"><a class="button" href="https://github.com/uhh-leave-me-alone/lykorya_site"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>Исходный код этого сайта</a></div>
       </div>
     </section>
     <section id="donations" class="page" aria-labelledby="tab-donations" tabindex="-1">
-      <div class="chapter-hero">
-        <div class="wrap chapter-inner">
-          <div><p class="chapter-brand">LYKORYA <span>/</span> ПОДДЕРЖКА</p><h1>Донаты</h1><p class="lead">Здесь появятся способы поддержать разработку LYKORYA.</p></div>
-          <figure class="small-plate"><img src="./art/mascot-03.svg" alt="Маскот машет рукой, SVG-плейсхолдер" width="144" height="124"><figcaption>mascot-03.svg</figcaption></figure>
+      <div class="wrap chapter">
+        <div class="chapter-heading">
+          <p class="eyebrow">Поддержка проекта</p>
+          <h1>Донаты</h1>
+          <p class="lead">Здесь появятся способы поддержать разработку LYKORYA.</p>
         </div>
-      </div>
-      <div class="wrap chapter-body">
-        <div class="note"><div><h2>Способы поддержки</h2><p>Платёжные ссылки и реквизиты пока не опубликованы. Когда автор добавит их, они появятся в этом разделе.</p></div><img loading="lazy" src="./art/mascot-04.svg" alt="Маскот читает записи, SVG-плейсхолдер" width="144" height="124"></div>
+        <figure class="chapter-shot"><img src="./art/cover.webp" alt="Черноволосая девушка с пирсингом и чокером держит плёночную камеру у ворот Китай-города" loading="lazy" decoding="async"></figure>
+        <div class="chapter-content">
+          <article class="entry">
+            <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+            <div><h3>Способы поддержки</h3><p>Автор пока не опубликовал платёжные ссылки и реквизиты.</p></div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#home" aria-label="LYKORYA — главная"><img src="./art/mark.svg" width="35" height="32" alt=""><span>LYKORYA</span></a><a class="top-link" href="#main">Наверх <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></a></div></footer>
+  <dialog id="scene-dialog" aria-labelledby="scene-title">
+    <div class="dialog-bar"><h2 id="scene-title"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Китай-город, Москва</h2><button type="button" id="close-scene" aria-label="Закрыть панораму"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></div>
+    <img loading="lazy" src="./art/kitai-gorod.webp" alt="Альт-девушки и парни у ворот Китай-города, справа стоят люди в тактической форме">
+  </dialog>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#home" aria-label="LYKORYA — главная"><img src="./art/lycoris.webp" width="48" height="48" alt=""><span>LYKORYA</span></a><a href="#main" class="top-link">Наверх <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></a></div></footer>
 </body>
 </html>
