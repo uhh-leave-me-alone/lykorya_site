@@ -27,7 +27,13 @@ function activate(id, focusPanel = false) {
 
 function fromLocation() {
   const id = location.hash.slice(1)
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
   activate(panels.has(id) ? id : 'home')
+  if (id === 'gallery') {
+    const gallery = document.getElementById(id)
+    gallery.focus({ preventScroll: true })
+    gallery.scrollIntoView()
+  }
 }
 
 document.documentElement.classList.add('has-tabs')
@@ -92,15 +98,49 @@ fromLocation()
 
 const panorama = document.querySelector('#scene-dialog')
 const sceneTrigger = document.querySelector('[data-open-scene]')
+const frameDialog = document.querySelector('#gallery-dialog')
+const frames = [...document.querySelectorAll('.frame-link')]
+const frameImage = new Image()
+const frameTitle = document.querySelector('#frame-title')
+let currentFrame = 0
 
-sceneTrigger.addEventListener('click', () => {
-  panorama.showModal()
-})
-document.querySelector('#close-scene').addEventListener('click', () => panorama.close())
-panorama.addEventListener('click', event => {
-  if (event.target !== panorama) return
-  const rect = panorama.getBoundingClientRect()
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
-    panorama.close()
+sceneTrigger.addEventListener('click', () => panorama.showModal())
+frameDialog.querySelector('.frame-view').append(frameImage)
+
+function showFrame(index) {
+  currentFrame = (index + frames.length) % frames.length
+  const frame = frames[currentFrame]
+  const thumbnail = frame.querySelector('img')
+  frameImage.width = Number(thumbnail.getAttribute('width'))
+  frameImage.height = Number(thumbnail.getAttribute('height'))
+  frameImage.alt = thumbnail.alt
+  frameImage.src = frame.href
+  frameTitle.textContent = frame.querySelector('.frame-caption').textContent.trim()
+}
+
+for (const [index, frame] of frames.entries()) {
+  frame.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !frameDialog.showModal) return
+    event.preventDefault()
+    showFrame(index)
+    frameDialog.showModal()
+  })
+}
+for (const button of frameDialog.querySelectorAll('[data-step]')) {
+  button.addEventListener('click', () => showFrame(currentFrame + Number(button.dataset.step)))
+}
+frameDialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault()
+    showFrame(currentFrame + (event.key === 'ArrowLeft' ? -1 : 1))
   }
 })
+
+for (const dialog of [panorama, frameDialog]) {
+  dialog.querySelector('[data-close-dialog]').addEventListener('click', () => dialog.close())
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return
+    const { left, right, top, bottom } = dialog.getBoundingClientRect()
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close()
+  })
+}
