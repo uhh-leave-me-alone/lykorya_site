@@ -54,10 +54,10 @@ function fromLocation() {
   const id = location.hash.slice(1)
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
   activate(panels.has(id) ? id : 'home')
-  if (id === 'gallery') {
-    const gallery = document.getElementById(id)
-    gallery.focus({ preventScroll: true })
-    gallery.scrollIntoView()
+  if (id === 'gallery' || id === 'features') {
+    const section = document.getElementById(id)
+    section.focus({ preventScroll: true })
+    section.scrollIntoView()
   }
 }
 

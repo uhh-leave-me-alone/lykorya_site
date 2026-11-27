@@ -28,8 +28,6 @@
   "Маскот пришивает красный ликорис к джинсовой куртке": "The mascot sews a red spider lily patch onto a denim jacket.",
   "Файлы в чате": "Chat attachments",
   "Потоковая загрузка до 512 МиБ. Хранилище учитывает квоты, срок жизни и повторяющиеся вложения.": "Stream files up to 512 MiB. The attachment store enforces quotas, expires old files and deduplicates uploads.",
-  "Ещё 5 возможностей": "Show 5 more features",
-  "Свернуть список": "Collapse list",
   "Доска задач": "Task board",
   "Колонки показывают текущее состояние и готовность задач. Доска доступна для чтения.": "The read-only board groups tasks into columns by their current state and readiness.",
   "Шаблоны задач": "Task templates",
