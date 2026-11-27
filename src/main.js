@@ -54,7 +54,7 @@ function fromLocation() {
   const id = location.hash.slice(1)
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close()
   activate(panels.has(id) ? id : 'home')
-  if (id === 'features') {
+  if (id === 'features' || id === 'loop-start') {
     const section = document.getElementById(id)
     section.focus({ preventScroll: true })
     section.scrollIntoView()

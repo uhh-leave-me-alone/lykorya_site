@@ -96,11 +96,59 @@
                 <h3><svg class="icon" aria-hidden="true"><use href="#icon-branch"></use></svg>Агентная петля</h3>
                 <p>Многошаговая работа агентов. Выполненные шаги можно воспроизвести без повторного эффекта.</p>
               </div>
-              <div class="feature-film">
-                <img class="feature-image" src="./art/features/agent-loop.webp"
-                     srcset="./art/features/small/agent-loop.webp 720w, ./art/features/agent-loop.webp 1536w"
-                     sizes="(max-width: 700px) 90vw, (max-width: 1200px) 47vw, 600px"
-                     width="1536" height="1024" alt="Маскот вращает рукоятку проектора. Замкнутая кинолента возвращает ту же последовательность кадров к просмотровому окну." loading="lazy" decoding="async">
+              <div class="feature-film loop-comic">
+                <ol class="loop-panels" aria-label="Агентная петля в пяти кадрах">
+                  <li id="loop-start" tabindex="-1">
+                    <img src="./art/features/loop/01-migraine.webp"
+                         srcset="./art/features/loop/small/01-migraine.webp 640w, ./art/features/loop/01-migraine.webp 1536w"
+                         sizes="(max-width: 420px) 90vw, (max-width: 700px) 45vw, (max-width: 880px) 47vw, 320px" width="1536" height="1024"
+                         alt="За кухонным столом героиня прижимает ладонь к виску. Рядом со стаканом лежит красная одноразка." loading="lazy" decoding="async">
+                    <div class="loop-caption">
+                      <span class="loop-index" aria-hidden="true" translate="no">01</span>
+                      <span class="loop-thought" lang="en" translate="no">I can’t keep doing this.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="./art/features/loop/02-discard.webp"
+                         srcset="./art/features/loop/small/02-discard.webp 640w, ./art/features/loop/02-discard.webp 1536w"
+                         sizes="(max-width: 420px) 90vw, (max-width: 700px) 45vw, (max-width: 880px) 47vw, 320px" width="1536" height="1024"
+                         alt="Она разжимает пальцы. Красная одноразка падает в открытый мусорный бак." loading="lazy" decoding="async">
+                    <div class="loop-caption">
+                      <span class="loop-index" aria-hidden="true" translate="no">02</span>
+                      <span class="loop-thought" lang="en" translate="no">Fuck this shit.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="./art/features/loop/03-breathe.webp"
+                         srcset="./art/features/loop/small/03-breathe.webp 640w, ./art/features/loop/03-breathe.webp 1983w"
+                         sizes="(max-width: 700px) 90vw, (max-width: 1200px) 47vw, 650px" width="1983" height="793"
+                         alt="На набережной она поднимает лицо к солнцу, улыбается и делает глубокий вдох." loading="lazy" decoding="async">
+                    <div class="loop-caption">
+                      <span class="loop-index" aria-hidden="true" translate="no">03</span>
+                      <span class="loop-thought" lang="en" translate="no">Life is great without vapes.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="./art/features/loop/04-kiosk.webp"
+                         srcset="./art/features/loop/small/04-kiosk.webp 640w, ./art/features/loop/04-kiosk.webp 1536w"
+                         sizes="(max-width: 420px) 90vw, (max-width: 700px) 45vw, (max-width: 880px) 47vw, 320px" width="1536" height="1024"
+                         alt="Заметив киоск с вывеской «TOBACCO», она оборачивается и заглядывает в витрину." loading="lazy" decoding="async">
+                    <div class="loop-caption">
+                      <span class="loop-index" aria-hidden="true" translate="no">04</span>
+                      <span class="loop-thought" lang="en" translate="no">I’ll just take a look.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="./art/features/loop/05-return.webp"
+                         srcset="./art/features/loop/small/05-return.webp 640w, ./art/features/loop/05-return.webp 1536w"
+                         sizes="(max-width: 420px) 90vw, (max-width: 700px) 45vw, (max-width: 880px) 47vw, 320px" width="1536" height="1024"
+                         alt="Снова за тем же столом, она держится за голову. Перед ней новая одноразка, открытая коробка и чек." loading="lazy" decoding="async">
+                    <div class="loop-caption">
+                      <span class="loop-index" aria-hidden="true" translate="no">05</span>
+                      <a class="loop-return" href="#loop-start" aria-label="Вернуться к первому кадру"><span aria-hidden="true" translate="no">↩ 01</span></a>
+                    </div>
+                  </li>
+                </ol>
                 <span class="film-rebate" aria-hidden="true" translate="no">01A</span>
               </div>
             </article>
